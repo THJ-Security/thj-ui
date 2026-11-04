@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-list",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.thjsecurity.tech/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "ui/bar-list.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/bar-list.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface BarListItem {\n  /** Left-aligned label (truncated if long). */\n  label: React.ReactNode\n  /** Numeric magnitude that sizes the bar. */\n  value: number\n  /** Optional muted hint shown right of the label. */\n  hint?: React.ReactNode\n  /** Bar color (CSS color or hsl(var(--…))). Defaults to primary. */\n  color?: string\n  /** Optional click target for the whole row. */\n  href?: string\n}\n\ninterface BarListProps {\n  items: BarListItem[]\n  /** Override the denominator; defaults to the max value in items. */\n  max?: number\n  /** Cap rendered rows. */\n  limit?: number\n  className?: string\n}\n\n/**\n * Scannable horizontal bar-list (PD-style): label over a subtle track with a\n * filled bar, right-aligned count. Pure CSS - no chart library.\n */\nfunction BarList({ items, max, limit, className }: BarListProps) {\n  const rows = limit ? items.slice(0, limit) : items\n  const denom = Math.max(1, max ?? Math.max(...rows.map((r) => r.value), 1))\n\n  if (rows.length === 0) {\n    return (\n      <p className=\"py-8 text-center text-sm text-muted-foreground\">\n        No data available\n      </p>\n    )\n  }\n\n  return (\n    <div className={cn(\"space-y-2.5\", className)}>\n      {rows.map((row, i) => {\n        const pct = Math.max(2, Math.round((row.value / denom) * 100))\n        return (\n          <div key={i} className=\"group\">\n            <div className=\"mb-1 flex items-center justify-between gap-3 text-sm\">\n              <div className=\"flex min-w-0 items-center gap-2\">\n                <span className=\"truncate font-medium\">{row.label}</span>\n                {row.hint != null && (\n                  <span className=\"shrink-0 text-xs text-muted-foreground\">\n                    {row.hint}\n                  </span>\n                )}\n              </div>\n              <span className=\"shrink-0 tabular-nums text-muted-foreground\">\n                {row.value.toLocaleString()}\n              </span>\n            </div>\n            <div className=\"h-2 w-full overflow-hidden rounded-full bg-muted\">\n              <div\n                className=\"h-full rounded-full transition-all\"\n                style={{\n                  width: `${pct}%`,\n                  backgroundColor: row.color ?? \"hsl(var(--sev-low))\",\n                }}\n              />\n            </div>\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { BarList }\n"
+    }
+  ]
+}

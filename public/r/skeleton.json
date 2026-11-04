@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.thjsecurity.tech/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "ui/skeleton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/skeleton.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/** A placeholder block with the shimmer sweep (`.animate-shimmer` in globals.css). */\nfunction Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"animate-shimmer rounded-lg bg-glass-strong\", className)} {...props} />\n}\n\n/** `rows` list rows of the given height, widths varied so the block reads as text, not bars. */\nfunction SkeletonRows({ rows = 6, height = \"h-10\", className }: { rows?: number; height?: string; className?: string }) {\n  const widths = [\"w-full\", \"w-[92%]\", \"w-[97%]\", \"w-[88%]\", \"w-full\", \"w-[94%]\"]\n  return (\n    <div className={cn(\"space-y-2\", className)} aria-busy=\"true\">\n      {Array.from({ length: rows }, (_, i) => (\n        <Skeleton key={i} className={cn(height, widths[i % widths.length])} />\n      ))}\n    </div>\n  )\n}\n\n/** A stat strip's worth of placeholders: a number and a label per cell. */\nfunction SkeletonStats({ cells = 4, className }: { cells?: number; className?: string }) {\n  return (\n    <div className={cn(\"grid grid-cols-2 gap-6\", cells >= 5 ? \"md:grid-cols-5\" : cells === 3 ? \"md:grid-cols-3\" : \"md:grid-cols-4\", className)} aria-busy=\"true\">\n      {Array.from({ length: cells }, (_, i) => (\n        <div key={i} className=\"space-y-2\">\n          <Skeleton className=\"h-7 w-16\" />\n          <Skeleton className=\"h-3 w-24\" />\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport { Skeleton, SkeletonRows, SkeletonStats }\n"
+    }
+  ]
+}

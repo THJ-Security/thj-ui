@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "score-bar",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.thjsecurity.tech/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "ui/score-bar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/score-bar.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface ScoreBarProps {\n  /** 0-100. */\n  score: number\n  /**\n   * When true the metric is \"lower is better\" (e.g. ASM risk score):\n   * a low score sits on the green end, a high score on the red end.\n   */\n  inverse?: boolean\n  /** Caption under the number. */\n  label?: React.ReactNode\n  className?: string\n}\n\ntype Tone = \"good\" | \"warn\" | \"bad\"\n\nfunction ratingFor(score: number, inverse: boolean): { text: string; tone: Tone } {\n  // Normalize so `good` is always the high-quality end.\n  // Default: higher score = worse (a risk meter). `inverse` flips it so a\n  // higher score is better (a quality/security score).\n  const good = inverse ? score : 100 - score\n  if (good >= 80) return { text: \"Excellent\", tone: \"good\" }\n  if (good >= 60) return { text: \"Good\", tone: \"good\" }\n  if (good >= 40) return { text: \"Fair\", tone: \"warn\" }\n  if (good >= 20) return { text: \"Poor\", tone: \"warn\" }\n  return { text: \"Critical\", tone: \"bad\" }\n}\n\nconst TONE_PILL: Record<Tone, string> = {\n  good: \"bg-sev-low/15 text-sev-low\",\n  warn: \"bg-sev-medium/15 text-sev-medium\",\n  bad: \"bg-sev-critical/15 text-sev-critical\",\n}\n\n/**\n * Score meter: a large number, a qualitative pill, and a green→amber→red\n * gradient track with a dot marker. By default higher = worse (risk), so the\n * marker moves right as the score rises. Pure CSS - no chart library.\n */\nfunction ScoreBar({ score, inverse, label, className }: ScoreBarProps) {\n  const clamped = Math.max(0, Math.min(100, score))\n  // Marker tracks the raw score: low → left (safe), high → right (critical).\n  // `inverse` flips it for \"higher is better\" metrics.\n  const pos = inverse ? 100 - clamped : clamped\n  const rating = ratingFor(clamped, Boolean(inverse))\n\n  return (\n    <div className={cn(\"space-y-3\", className)}>\n      <div className=\"flex items-end gap-3\">\n        <span className=\"text-3xl font-bold leading-none tabular-nums\">\n          {Number.isInteger(clamped) ? clamped : clamped.toFixed(1)}\n        </span>\n        <span\n          className={cn(\n            \"mb-0.5 rounded-full px-2 py-0.5 text-xs font-semibold\",\n            TONE_PILL[rating.tone]\n          )}\n        >\n          {rating.text}\n        </span>\n      </div>\n      <div className=\"relative\">\n        <div\n          className=\"h-2 w-full rounded-full\"\n          style={{\n            background:\n              \"linear-gradient(90deg, hsl(var(--sev-low)), hsl(var(--sev-medium)), hsl(var(--sev-critical)))\",\n          }}\n        />\n        <div\n          className=\"absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground shadow-card\"\n          style={{ left: `${pos}%` }}\n        />\n      </div>\n      {label && (\n        <p className=\"text-sm text-muted-foreground\">{label}</p>\n      )}\n    </div>\n  )\n}\n\nexport { ScoreBar }\n"
+    }
+  ]
+}

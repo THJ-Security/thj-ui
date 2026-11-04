@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.thjsecurity.tech/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "ui/badge.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/badge.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** Mono small-caps pill on a soft tint (`.pill` in globals.css). Colour\n *  carries severity, never category: crimson, orange, amber, sage, stone. */\nconst badgeVariants = cva(\"pill\", {\n  variants: {\n    variant: {\n      default: \"\",\n      secondary: \"\",\n      destructive: \"pill-signal\",\n      outline: \"border border-glass-border bg-transparent text-paper-dim\",\n      critical: \"pill-signal\",\n      high: \"bg-sev-high/15 text-sev-high\",\n      medium: \"pill-amber\",\n      low: \"pill-sage\",\n      info: \"\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n  },\n})\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof badgeVariants> {}\n\nfunction Badge({ className, variant, ...props }: BadgeProps) {\n  return (\n    <div className={cn(badgeVariants({ variant }), className)} {...props} />\n  )\n}\n\nexport { Badge, badgeVariants }\n"
+    }
+  ]
+}

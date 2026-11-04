@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.thjsecurity.tech/r/utils.json",
+    "https://ui.thjsecurity.tech/r/label.json",
+    "https://ui.thjsecurity.tech/r/select.json"
+  ],
+  "files": [
+    {
+      "path": "ui/field.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/field.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/components/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\nimport { cn } from \"@/lib/utils\"\n\n/* Form rows. A Field is a label over a control with an optional hint; a\n   SelectField is a Field around the console's Select, fed a list of options.\n   Forms compose these instead of repeating the label-control markup. */\n\nexport function Field({\n  id,\n  label,\n  hint,\n  className,\n  children,\n}: {\n  id?: string\n  label: React.ReactNode\n  hint?: React.ReactNode\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <div className={cn(\"space-y-2\", className)}>\n      <Label htmlFor={id}>{label}</Label>\n      {children}\n      {hint && <p className=\"text-[12px] text-paper-faint\">{hint}</p>}\n    </div>\n  )\n}\n\nexport interface Option<V extends string | number = string> {\n  value: V\n  label: React.ReactNode\n}\n\n/** A labelled select over a list of options; the value round-trips in its own type. */\nexport function SelectField<V extends string | number>({\n  id,\n  label,\n  hint,\n  value,\n  options,\n  onChange,\n  placeholder,\n  disabled,\n  className,\n}: {\n  id: string\n  label: React.ReactNode\n  hint?: React.ReactNode\n  value: V\n  options: readonly Option<V>[]\n  onChange: (value: V) => void\n  placeholder?: string\n  disabled?: boolean\n  className?: string\n}) {\n  const numeric = typeof value === \"number\"\n  return (\n    <Field id={id} label={label} hint={hint} className={className}>\n      <Select\n        value={String(value)}\n        onValueChange={(v) => onChange((numeric ? Number(v) : v) as V)}\n        disabled={disabled}\n      >\n        <SelectTrigger id={id}>\n          <SelectValue placeholder={placeholder} />\n        </SelectTrigger>\n        <SelectContent>\n          {options.map((o) => (\n            <SelectItem key={String(o.value)} value={String(o.value)}>\n              {o.label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </Field>\n  )\n}\n"
+    }
+  ]
+}
