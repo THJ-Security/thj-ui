@@ -14,7 +14,22 @@ export const metadata: Metadata = {
   title: { default: TITLE, template: "%s | THJ UI" },
   description: DESC,
   metadataBase: new URL("https://ui.thjsecurity.tech"),
-  openGraph: { title: TITLE, description: DESC, url: "https://ui.thjsecurity.tech", siteName: TITLE },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESC,
+    url: "https://ui.thjsecurity.tech",
+    siteName: TITLE,
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {

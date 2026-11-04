@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { IconMenu2, IconX, IconBrandGithub } from "@tabler/icons-react";
 import { byGroup, GROUP_ORDER } from "@/lib/registry";
 import { ThemeToggle } from "./theme-toggle";
+import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
 const REPO = "https://github.com/THJ-Security/thj-ui";
@@ -68,7 +69,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           >
             {open ? <IconX /> : <IconMenu2 />}
           </button>
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Logo className="h-6 w-6 text-paper-strong" />
             <span className="font-display text-[16px] text-paper-strong">THJ UI</span>
             <span className="pill">v0.1</span>
           </Link>

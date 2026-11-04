@@ -197,12 +197,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  body {
-    background-image: radial-gradient(circle, var(--grid-bg) 0 1px, transparent 1.7px);
-    background-size: 26px 26px;
-    background-position: center;
-    background-attachment: fixed;
-  }
+  /* The dotted backdrop is drawn once by .gate-field (a fixed layer) so it does
+     not double up with a second grid at a different pitch and moire. */
   @media (max-width: 640px) {
     input, select, textarea { font-size: 16px !important; }
   }
@@ -319,12 +315,13 @@
      2026-10-31): a plain field under the content. */
   .gate-field { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .gate-grid {
-    position: absolute; inset: -8%;
-    background-image: radial-gradient(circle, var(--grid-dot) 0 1px, transparent 1.7px);
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, var(--grid-dot) 0 1px, transparent 1.6px);
     background-size: 27px 27px;
-    opacity: 0.22;
-    -webkit-mask: radial-gradient(75% 65% at 50% 40%, transparent 0%, #000 45%, transparent 100%);
-            mask: radial-gradient(75% 65% at 50% 40%, transparent 0%, #000 45%, transparent 100%);
+    background-position: center top;
+    opacity: 0.4;
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 90px, #000 78%, transparent 100%);
+            mask: linear-gradient(to bottom, transparent 0, #000 90px, #000 78%, transparent 100%);
   }
 
   /* skeleton shimmer */
